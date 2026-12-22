@@ -36,7 +36,7 @@ let placing = false;
 
 function showOrnament(ornament) {
   const image = document.createElement("img");
-  image.src = ornament.image;
+  image.src = ornament.picture;
   image.className = "ornament";
   image.style.left = ornament.x + "%";
   image.style.top = ornament.y + "%";
