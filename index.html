@@ -9,10 +9,10 @@
   </head>
   <body>
     <h1>Decorate the Christmas Tree!</h1>
-    <p id="count">0 gifts</p>
+    <p id="count">Ornaments: 0</p>
 
     <p id="hint" hidden><b>Tap</b> where you want your ornament to be!</p>
-    <button type="button" id="cancelButton" class="outline" hidden>
+    <button type="button" id="cancelButton" class="cancel" hidden>
       Cancel
     </button>
 
@@ -68,15 +68,15 @@
         </p>
 
         <button type="submit" class="outline">Hang ornament!</button>
-        <button type="button" id="formCancel" class="outline">Cancel</button>
+        <button type="button" id="formCancel" class="cancel">Cancel</button>
       </form>
     </dialog>
 
     <dialog id="readBox">
-      <img id="readOrnament" alt="" width="80" />
+      <img id="readOrnament" />
       <p id="readMessage"></p>
       <p id="readName" class="note"></p>
-      <button id="closeButton" class="outline">close</button>
+      <button id="closeButton" class="cancel">Close</button>
     </dialog>
 
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>

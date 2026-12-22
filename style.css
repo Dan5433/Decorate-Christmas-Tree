@@ -4,11 +4,6 @@
   box-sizing: border-box;
 }
 
-h1 {
-  color: white;
-  font-size: 30px;
-}
-
 body {
   background: #1277b6;
   color: white;
@@ -32,29 +27,117 @@ body {
   height: auto;
 }
 
-.outline{
+.outline {
+  color: inherit;
   background: hsl(152, 80%, 40%);
-    color:inherit;
-    border: 4px solid hsl(152, 90%,30%);
-    border-radius: 5px;
-    padding: 7px;
-    margin: 10px;
+  border: 4px solid hsl(152, 90%, 30%);
+  border-radius: 5px;
+  padding: 14px;
+  margin: 10px;
+}
+.cancel {
+  color: inherit;
+  background: hsl(15, 80%, 40%);
+  border: 4px dashed hsl(15, 90%, 30%);
+  border-radius: 5px;
+  padding: 7px;
+  margin: 10px;
 }
 
 #tree.placing {
-    outline: 3px dashed gold;
+  outline: 3px dashed gold;
 }
 
-.gift {
-    position: absolute;
-    width: 10%;
-    transform: translate(-50%, -50%);
+.ornament {
+  position: absolute;
+  width: 10%;
+  height: 10%;
+  transform: translate(-50%, -50%);
+  object-fit: scale-down;
+  cursor: pointer;
 }
- 
-.gift:hover {
-    transform: translate(-50%, -50%) scale(1.2);
+
+.ornament:hover {
+  transform: translate(-50%, -50%) scale(1.2);
 }
- 
-#tree.placing .gift {
-    pointer-events: none;
+
+#tree.placing .ornament {
+  pointer-events: none;
+}
+
+#picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#picker input {
+  position: absolute;
+  opacity: 0;
+}
+
+#picker img {
+  max-width: 70px;
+  max-height: 70px;
+  padding: 4px;
+  object-fit: contain;
+  border: 3px solid transparent;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+#picker input:checked + img,
+textarea,
+input[type="text"] {
+  background: rgba(20, 184, 108, 0.5);
+  border: 2px solid hsl(152, 90%, 30%);
+  border-radius: 8px;
+}
+
+dialog {
+  color: white;
+  background: hsl(40, 80%, 40%);
+  border: 4px solid hsl(40, 90%, 30%);
+  border-radius: 10px;
+}
+
+label,
+input {
+  display: block;
+  margin: auto;
+}
+
+h1 {
+  margin: 0 auto;
+  font-size: 45px;
+}
+
+h2 {
+  margin: 0 auto;
+  font-size: 30px;
+}
+
+p,
+label {
+  margin: 0 auto;
+  font-size: 20px;
+}
+
+.note {
+  font-size: 15px;
+}
+
+textarea:focus-within,
+input[type="text"]:focus-within {
+  border: 2px solid hsl(162, 100%, 20%);
+  outline: none;
+}
+
+textarea {
+  max-width: 30vw;
+  max-height: 10vh;
+}
+
+#readMessage {
+  margin: 10px;
 }
