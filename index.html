@@ -5,15 +5,79 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Christmas Tree</title>
     <link rel="stylesheet" href="style.css" />
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+    <script src="script.js"></script>
   </head>
   <body>
     <h1>Decorate the Christmas Tree!</h1>
     <p id="count">0 gifts</p>
+
     <p id="hint" hidden><b>Tap</b> where you want your ornament to be!</p>
+
     <div id="tree">
       <img id="treeImage" src="images/tree.png" alt="Christmas tree" />
     </div>
+
     <button id="hangButton" class="outline">Hang an ornament</button>
-    <button id="cancelButton" class="outline" hidden>Cancel</button>
+
+    <dialog id="writeBox">
+      <form id="form">
+        <h2>Leave a message!</h2>
+        <label for="nameInput">Your Name</label>
+        <input id="nameInput" type="text" maxlength="30" required />
+
+        <label for="messageInput">Your Message</label>
+        <textarea
+          id="messageInput"
+          maxlength="200"
+          rows="4"
+          required
+        ></textarea>
+
+        <p>Pick an ornament:</p>
+        <div id="picker">
+          <label
+            ><input
+              type="radio"
+              name="ornament"
+              value="images/ornaments/circle.png"
+              checked /><img src="images/ornaments/circle.png" alt="Ball"
+          /></label>
+          <label
+            ><input
+              type="radio"
+              name="ornament"
+              value="images/ornaments/star.png" /><img
+              src="images/ornaments/star.png"
+              alt="Star"
+          /></label>
+          <label
+            ><input
+              type="radio"
+              name="ornament"
+              value="images/ornaments/icicle.png" /><img
+              src="images/ornaments/icicle.png"
+              alt="Icicle"
+          /></label>
+        </div>
+
+        <p class="note">
+          Everyone who visits the website can see your message!
+        </p>
+
+        <button type="submit" class="outline" hidden>Hang ornament!</button>
+        <button type="button" id="cancelButton" class="outline" hidden>
+          Cancel
+        </button>
+      </form>
+    </dialog>
+
+    <dialog id="readBox">
+      <img id="readGift" alt="" width="80" />
+      <p id="readMessage"></p>
+      <p id="readName" class="note"></p>
+      <button id="closeButton" class="outline">Close</button>
+    </dialog>
   </body>
 </html>
