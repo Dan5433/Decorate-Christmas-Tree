@@ -12,6 +12,7 @@ firebase.initializeApp(firebaseConfig);
 const notebook = firebase.database().ref("ornaments");
 
 const tree = document.getElementById("tree");
+const placingHint = document.getElementById("placingHint");
 const count = document.getElementById("count");
 const hint = document.getElementById("hint");
 const hangButton = document.getElementById("hangButton");
@@ -61,7 +62,8 @@ notebook.on("child_added", function (snapshot) {
 hangButton.addEventListener("click", function () {
   placing = true;
   tree.classList.add("placing");
-  hint.hidden = false;
+  hint.innerHTML = "<b>Tap</b> where you want your ornament to be!";
+  placingHint.hidden = false;
   hangButton.hidden = true;
   cancelButton.hidden = false;
 });
@@ -69,12 +71,24 @@ hangButton.addEventListener("click", function () {
 function stopPlacing() {
   placing = false;
   tree.classList.remove("placing");
-  hint.hidden = true;
+  hint.innerHTML = "<b>Tap</b> on them!";
+  placingHint.hidden = true;
   hangButton.hidden = false;
   cancelButton.hidden = true;
 }
 
 cancelButton.addEventListener("click", stopPlacing);
+
+tree.addEventListener("mousemove", function (event) {
+  if (!placing) return;
+
+  const box = tree.getBoundingClientRect();
+  x = Math.round(((event.clientX - box.left) / box.width) * 100);
+  y = Math.round(((event.clientY - box.top) / box.height) * 100);
+
+  placingHint.style.left = x + "%";
+  placingHint.style.top = y + "%";
+});
 
 tree.addEventListener("click", function (event) {
   if (!placing) return;
