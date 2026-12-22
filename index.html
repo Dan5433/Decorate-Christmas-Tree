@@ -5,15 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Christmas Tree</title>
     <link rel="stylesheet" href="style.css" />
-    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-    <script src="script.js"></script>
+    <link rel="icon" href="images/icon.png" />
   </head>
   <body>
     <h1>Decorate the Christmas Tree!</h1>
     <p id="count">0 gifts</p>
 
     <p id="hint" hidden><b>Tap</b> where you want your ornament to be!</p>
+    <button type="button" id="cancelButton" class="outline" hidden>
+      Cancel
+    </button>
 
     <div id="tree">
       <img id="treeImage" src="images/tree.png" alt="Christmas tree" />
@@ -66,18 +67,20 @@
           Everyone who visits the website can see your message!
         </p>
 
-        <button type="submit" class="outline" hidden>Hang ornament!</button>
-        <button type="button" id="cancelButton" class="outline" hidden>
-          Cancel
-        </button>
+        <button type="submit" class="outline">Hang ornament!</button>
+        <button type="button" id="formCancel" class="outline">Cancel</button>
       </form>
     </dialog>
 
     <dialog id="readBox">
-      <img id="readGift" alt="" width="80" />
+      <img id="readOrnament" alt="" width="80" />
       <p id="readMessage"></p>
       <p id="readName" class="note"></p>
-      <button id="closeButton" class="outline">Close</button>
+      <button id="closeButton" class="outline">close</button>
     </dialog>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+    <script src="script.js"></script>
   </body>
 </html>

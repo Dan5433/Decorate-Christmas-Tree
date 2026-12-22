@@ -1,0 +1,112 @@
+const firebaseConfig = {
+  apiKey: "AIzaSyC0vjB1aimsz___4AwlL9ts9I6TEQOdAZ0",
+  authDomain: "decor-christmas-tree.firebaseapp.com",
+  databaseURL: "https://decor-christmas-tree-default-rtdb.firebaseio.com",
+  projectId: "decor-christmas-tree",
+  storageBucket: "decor-christmas-tree.firebasestorage.app",
+  messagingSenderId: "928718507821",
+  appId: "1:928718507821:web:04572160dd63b6d4c08da4",
+};
+
+firebase.initializeApp(firebaseConfig);
+const notebook = firebase.database().ref("ornaments");
+
+const tree = document.getElementById("tree");
+const count = document.getElementById("count");
+const hint = document.getElementById("hint");
+const hangButton = document.getElementById("hangButton");
+const cancelButton = document.getElementById("cancelButton");
+
+const writeBox = document.getElementById("writeBox");
+const form = document.getElementById("form");
+const nameInput = document.getElementById("nameInput");
+const messageInput = document.getElementById("messageInput");
+const formCancel = document.getElementById("formCancel");
+
+const readBox = document.getElementById("readBox");
+const readOrnament = document.getElementById("readOrnament");
+const readMessage = document.getElementById("readMessage");
+const readName = document.getElementById("readName");
+const closeButton = document.getElementById("closeButton");
+
+let tapX = 0;
+let tapY = 0;
+let ornamentCount = 0;
+let placing = false;
+
+function showOrnament(ornament) {
+  const image = document.createElement("img");
+  image.src = ornament.image;
+  image.className = "ornament";
+  image.style.left = ornament.x + "%";
+  image.style.top = ornament.y + "%";
+
+  image.addEventListener("click", function () {
+    readOrnament.src = ornament.picture;
+    readMessage.textContent = ornament.message;
+    readName.textContent = "From " + ornament.name;
+    readBox.showModal();
+  });
+
+  tree.appendChild(image);
+
+  ornamentCount++;
+  count.textContent = "Ornaments: " + ornamentCount;
+}
+
+notebook.on("child_added", function (snapshot) {
+  showOrnament(snapshot.val());
+});
+
+hangButton.addEventListener("click", function () {
+  placing = true;
+  tree.classList.add("placing");
+  hint.hidden = false;
+  hangButton.hidden = true;
+  cancelButton.hidden = false;
+});
+
+function stopPlacing() {
+  placing = false;
+  tree.classList.remove("placing");
+  hint.hidden = true;
+  hangButton.hidden = false;
+  cancelButton.hidden = true;
+}
+
+cancelButton.addEventListener("click", stopPlacing);
+
+tree.addEventListener("click", function (event) {
+  if (!placing) return;
+
+  const box = tree.getBoundingClientRect();
+  tapX = Math.round(((event.clientX - box.left) / box.width) * 100);
+  tapY = Math.round(((event.clientY - box.top) / box.height) * 100);
+
+  stopPlacing();
+  writeBox.showModal();
+});
+
+form.addEventListener("submit", function (event) {
+  event.preventDefault();
+  const picture = form.querySelector("input[name='ornament']:checked").value;
+
+  notebook.push({
+    name: nameInput.value.trim(),
+    message: messageInput.value.trim(),
+    picture: picture,
+    x: tapX,
+    y: tapY,
+  });
+
+  messageInput.value = "";
+  writeBox.close();
+});
+
+formCancel.addEventListener("click", function () {
+  writeBox.close();
+});
+
+closeButton.addEventListener("click", function () {
+  readBox.close();
+});
