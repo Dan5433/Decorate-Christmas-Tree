@@ -31,6 +31,8 @@ const readMessage = document.getElementById("readMessage");
 const readName = document.getElementById("readName");
 const closeButton = document.getElementById("closeButton");
 
+let previewCycleIntervalId = null;
+let previewImage = 0;
 let tapX = 0;
 let tapY = 0;
 let ornamentCount = 0;
@@ -68,6 +70,23 @@ hangButton.addEventListener("click", function () {
   cancelButton.hidden = false;
 });
 
+function cyclePreview() {
+  switch (previewImage) {
+    case 0:
+      placingHint.src = "images/ornaments/circle.png";
+      break;
+    case 1:
+      placingHint.src = "images/ornaments/star.png";
+      break;
+    case 2:
+      placingHint.src = "images/ornaments/icicle.png";
+      break;
+  }
+
+  if (previewImage < 2) previewImage++;
+  else previewImage = 0;
+}
+
 function stopPlacing() {
   placing = false;
   tree.classList.remove("placing");
@@ -76,6 +95,11 @@ function stopPlacing() {
   placeButton.hidden = true;
   hangButton.hidden = false;
   cancelButton.hidden = true;
+
+  placingHint.src = "images/ornaments/circle.png";
+  previewImage = 0;
+  clearInterval(previewCycleIntervalId);
+  previewCycleIntervalId = null;
 }
 
 cancelButton.addEventListener("click", stopPlacing);
@@ -96,6 +120,10 @@ tree.addEventListener("click", function (event) {
   if (isTouchDevice()) {
     placeButton.hidden = false;
     placingHint.hidden = false;
+
+    const cycleIntervalMs = 700;
+    if (previewCycleIntervalId === null)
+      previewCycleIntervalId = setInterval(cyclePreview, cycleIntervalMs);
     return;
   }
 
