@@ -12,7 +12,7 @@ firebase.initializeApp(firebaseConfig);
 const notebook = firebase.database().ref("ornaments");
 
 const tree = document.getElementById("tree");
-const placingHint = document.getElementById("placingHint");
+const placingPreview = document.getElementById("placingPreview");
 const count = document.getElementById("count");
 const hint = document.getElementById("hint");
 const hangButton = document.getElementById("hangButton");
@@ -68,18 +68,21 @@ hangButton.addEventListener("click", function () {
   hint.innerHTML = "<b>Tap</b> where you want your ornament to be!";
   hangButton.hidden = true;
   cancelButton.hidden = false;
+
+  if(!isTouchDevice())
+    placingPreview.hidden = false;
 });
 
 function cyclePreview() {
   switch (previewImage) {
     case 0:
-      placingHint.src = "images/ornaments/circle.png";
+      placingPreview.src = "images/ornaments/circle.png";
       break;
     case 1:
-      placingHint.src = "images/ornaments/star.png";
+      placingPreview.src = "images/ornaments/star.png";
       break;
     case 2:
-      placingHint.src = "images/ornaments/icicle.png";
+      placingPreview.src = "images/ornaments/icicle.png";
       break;
   }
 
@@ -91,12 +94,12 @@ function stopPlacing() {
   placing = false;
   tree.classList.remove("placing");
   hint.innerHTML = "<b>Tap</b> on them!";
-  placingHint.hidden = true;
+  placingPreview.hidden = true;
   placeButton.hidden = true;
   hangButton.hidden = false;
   cancelButton.hidden = true;
 
-  placingHint.src = "images/ornaments/circle.png";
+  placingPreview.src = "images/ornaments/circle.png";
   previewImage = 0;
   clearInterval(previewCycleIntervalId);
   previewCycleIntervalId = null;
@@ -107,23 +110,22 @@ cancelButton.addEventListener("click", stopPlacing);
 tree.addEventListener("mousemove", function (event) {
   if (!placing) return;
 
+  if (previewCycleIntervalId === null)
+    previewCycleIntervalId = setInterval(cyclePreview, 800);
+
   const box = tree.getBoundingClientRect();
   x = Math.round(((event.clientX - box.left) / box.width) * 100);
   y = Math.round(((event.clientY - box.top) / box.height) * 100);
 
-  placingHint.style.left = x + "%";
-  placingHint.style.top = y + "%";
+  placingPreview.style.left = x + "%";
+  placingPreview.style.top = y + "%";
 });
 
 tree.addEventListener("click", function (event) {
   if (!placing) return;
   if (isTouchDevice()) {
     placeButton.hidden = false;
-    placingHint.hidden = false;
-
-    const cycleIntervalMs = 800;
-    if (previewCycleIntervalId === null)
-      previewCycleIntervalId = setInterval(cyclePreview, cycleIntervalMs);
+    placingPreview.hidden = false;
     return;
   }
 
@@ -136,8 +138,8 @@ tree.addEventListener("click", function (event) {
 });
 
 placeButton.addEventListener("click", function () {
-  tapX = Number(placingHint.style.left.slice(0, -1));
-  tapY = Number(placingHint.style.top.slice(0, -1));
+  tapX = Number(placingPreview.style.left.slice(0, -1));
+  tapY = Number(placingPreview.style.top.slice(0, -1));
 
   stopPlacing();
   writeBox.showModal();
