@@ -16,6 +16,7 @@ const placingHint = document.getElementById("placingHint");
 const count = document.getElementById("count");
 const hint = document.getElementById("hint");
 const hangButton = document.getElementById("hangButton");
+const placeButton = document.getElementById("placeButton");
 const cancelButton = document.getElementById("cancelButton");
 
 const writeBox = document.getElementById("writeBox");
@@ -63,7 +64,6 @@ hangButton.addEventListener("click", function () {
   placing = true;
   tree.classList.add("placing");
   hint.innerHTML = "<b>Tap</b> where you want your ornament to be!";
-  placingHint.hidden = false;
   hangButton.hidden = true;
   cancelButton.hidden = false;
 });
@@ -73,6 +73,7 @@ function stopPlacing() {
   tree.classList.remove("placing");
   hint.innerHTML = "<b>Tap</b> on them!";
   placingHint.hidden = true;
+  placeButton.hidden = true;
   hangButton.hidden = false;
   cancelButton.hidden = true;
 }
@@ -92,10 +93,23 @@ tree.addEventListener("mousemove", function (event) {
 
 tree.addEventListener("click", function (event) {
   if (!placing) return;
+  if (isTouchDevice()) {
+    placeButton.hidden = false;
+    placingHint.hidden = false;
+    return;
+  }
 
   const box = tree.getBoundingClientRect();
   tapX = Math.round(((event.clientX - box.left) / box.width) * 100);
   tapY = Math.round(((event.clientY - box.top) / box.height) * 100);
+
+  stopPlacing();
+  writeBox.showModal();
+});
+
+placeButton.addEventListener("click", function () {
+  tapX = placingHint.style.left;
+  tapY = placingHint.style.top;
 
   stopPlacing();
   writeBox.showModal();
@@ -124,3 +138,11 @@ formCancel.addEventListener("click", function () {
 closeButton.addEventListener("click", function () {
   readBox.close();
 });
+
+function isTouchDevice() {
+  return (
+    "ontouchstart" in window ||
+    navigator.maxTouchPoints > 0 ||
+    navigator.msMaxTouchPoints > 0
+  );
+}
