@@ -121,7 +121,7 @@ tree.addEventListener("click", function (event) {
     placeButton.hidden = false;
     placingHint.hidden = false;
 
-    const cycleIntervalMs = 700;
+    const cycleIntervalMs = 800;
     if (previewCycleIntervalId === null)
       previewCycleIntervalId = setInterval(cyclePreview, cycleIntervalMs);
     return;
@@ -136,8 +136,8 @@ tree.addEventListener("click", function (event) {
 });
 
 placeButton.addEventListener("click", function () {
-  tapX = placingHint.style.left;
-  tapY = placingHint.style.top;
+  tapX = Number(placingHint.style.left.slice(0, -1));
+  tapY = Number(placingHint.style.top.slice(0, -1));
 
   stopPlacing();
   writeBox.showModal();
@@ -147,13 +147,14 @@ form.addEventListener("submit", function (event) {
   event.preventDefault();
   const picture = form.querySelector("input[name='ornament']:checked").value;
 
-  notebook.push({
+  const ornament = {
     name: nameInput.value.trim(),
     message: messageInput.value.trim(),
     picture: picture,
     x: tapX,
     y: tapY,
-  });
+  };
+  notebook.push(ornament);
 
   messageInput.value = "";
   writeBox.close();
