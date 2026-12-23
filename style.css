@@ -5,7 +5,13 @@
 }
 
 body {
-  background: #1277b6;
+  background: repeating-linear-gradient(
+    10deg,
+    hsl(192, 98%, 22%),
+    hsl(192, 88%, 32%) 10vh,
+    hsl(12, 98%, 22%) 10vh,
+    hsl(12, 88%, 32%) 20vh
+  );
   color: white;
   text-align: center;
   font-family: Schoolbell, cursive, sans-serif;
